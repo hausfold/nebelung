@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Render every port template against the Nebelung palette.
+# Render every port template against every Nebelung variant's palette.
 #
 #   ./build.sh            # regenerate palette, then render all ports + preview
 #   ./build.sh --no-gen   # skip palette regeneration, just render
@@ -108,10 +108,10 @@ done < <(node -e '
   }
 ' "$MANIFEST")
 
-# VS Code / Cursor: native catppuccin.colorOverrides snippet (no whiskers).
-# Both of these are default-palette-only — they patch upstream catppuccin
-# artifacts that are themselves flavor-keyed, so a variant has nowhere to land.
+# VS Code / Cursor: native catppuccin.colorOverrides snippet (no whiskers),
+# default palette only — it fills the extension's mocha slot and nothing else.
 node scripts/gen-vscode.mjs
 
-# Stylus: userstyles import json modifier (no whiskers).
+# Stylus: userstyles import json modifier (no whiskers). Not default-only: one
+# bundle per contrast, each carrying both flavors — gen-stylus.mjs's header.
 node scripts/gen-stylus.mjs
